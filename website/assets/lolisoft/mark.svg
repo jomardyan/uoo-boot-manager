@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Lolisoft</title>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#1559d9"/>
+  <path d="M19 15v25a9 9 0 0 0 9 9h6" stroke="white" fill="none" stroke-width="9.5" stroke-linecap="round"/>
+  <circle cx="47" cy="49" r="5" fill="#ffb05b"/>
+</svg>

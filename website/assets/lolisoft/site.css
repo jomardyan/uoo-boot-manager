@@ -1,0 +1,135 @@
+@import url("./base.css");
+
+/* Uoo keeps its product icon, platform previews and native control labels. */
+:root {
+  --ink: var(--ls-ink);
+  --muted: var(--ls-muted);
+  --blue: var(--ls-blue);
+  --blue-hover: var(--ls-blue-hover);
+  --line: var(--ls-line);
+  --radius: var(--ls-card);
+  font-family: var(--ls-body);
+  background: #fff;
+}
+body { background: #fff; line-height: 1.58; }
+.wrap { width: min(1216px, 89%); }
+.site-header, .principles, .site-footer {
+  width: 100%;
+  padding-inline: max(5.5%, (100% - 1216px) / 2);
+}
+.site-header { height: auto; min-height: 84px; border-color: #e6ecf5; }
+.brand { font: 810 1.8rem/1 var(--ls-heading); letter-spacing: -.052em; color: var(--ink); }
+.brand-caption { font-family: var(--ls-body); font-weight: 570; }
+.site-header nav { font-weight: 570; font-size: .955rem; }
+.site-header nav a:hover:not(.nav-download) { color: var(--blue); text-decoration: none; }
+.nav-download, .button, .hero-actions .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 51px;
+  padding: 13px 22px;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--ls-radius);
+  background: var(--blue);
+  color: #fff;
+  font: 620 .96rem/1.3 var(--ls-body);
+  box-shadow: none;
+  transition: background .16s, border-color .16s;
+}
+.nav-download { min-height: 44px; padding: 10px 19px; }
+.nav-download:hover, .button-primary:hover { background: var(--blue-hover); box-shadow: none; }
+.hero-actions .text-link { background: #fff; color: var(--ink); border-color: #cdd8e7; }
+.hero-actions .text-link:hover { background: var(--ls-soft); border-color: #83a8e8; text-decoration: none; }
+.hero { padding-block: clamp(48px,4.6vw,78px); gap: 4.7%; grid-template-columns: minmax(0,1fr) minmax(0,1.06fr); }
+.hero-copy { padding: 0; }
+.hero-actions, .hero-details, .download-resources { flex-wrap: wrap; gap: 16px; }
+.hero-details, .product-figure figcaption, .platform-note p, .download-note, .download-detail {
+  font-size: .82rem;
+  color: var(--muted);
+}
+.release-badge, .eyebrow {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  background: none;
+  padding: 0;
+  border: none;
+  font-size: .76rem;
+  font-weight: 720;
+  line-height: 1.5;
+  color: var(--blue);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.status-dot, .eyebrow::before {
+  content: "";
+  background: var(--blue);
+  width: 32px;
+  height: 2px;
+  flex: none;
+  border-radius: 0;
+}
+h1, h2, h3 { font-family: var(--ls-heading); overflow-wrap: anywhere; text-wrap: balance; }
+h1 { margin: 18px 0 24px; font-size: clamp(2.7rem,4.7vw,4.15rem); font-weight: 795; letter-spacing: -.052em; }
+h1 > span, .text-link, .download-resources, .note-icon { color: var(--blue); }
+.hero-description { max-width: 525px; font-size: clamp(1.05rem,1.3vw,1.19rem); letter-spacing: -.012em; }
+.product-figure { transform: none; }
+.preview-tabs { background: var(--ls-soft); border-color: var(--line); }
+.preview-tab { font-size: .875rem; min-height: 36px; border-radius: 6px; }
+.preview-tab.selected { color: var(--blue); font-weight: 620; }
+.ubuntu-preview, .native-preview { border-color: var(--line); border-radius: var(--radius); box-shadow: 0 8px 26px #1023420d; }
+.principles, .site-footer { background: #f7f9fc; color: var(--muted); font-size: .94rem; flex-wrap: wrap; }
+.principles span { font-weight: 570; }
+.principles b, .feature-icon { background: var(--ls-tint); color: var(--blue); border: none; }
+.section-heading h2, .download-copy h2 { font-size: clamp(2rem,2.85vw,2.7rem); line-height: 1.15; font-weight: 770; letter-spacing: -.043em; }
+.feature-card { background: #fff; box-shadow: none; }
+.feature-card h3, .ppa-install h3 { font-size: 1.25rem; font-weight: 770; letter-spacing: -.025em; line-height: 1.3; }
+.feature-card p, .ppa-install p, .download-copy > p, .download-copy .text-link, .section-heading > p { font-size: .96rem; line-height: 1.65; }
+.download-section, .ppa-install { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.download-section { background: var(--ls-soft); border-color: var(--line); column-gap: 6%; }
+.download-panel select { border: 1px solid #cdd8e7; border-radius: var(--ls-radius); font-size: .95rem; min-width: 0; color: var(--ink); background: #fff; }
+.download-panel label, .download-resources { font-size: .9rem; }
+.ppa-install pre { border-color: var(--line); font-size: .84rem; }
+.site-footer { margin-top: clamp(40px,6vw,84px); border-top: 1px solid var(--line); }
+.footer-brand { font-size: 1.24rem; }
+.site-footer p, .site-footer > div { font-size: .88rem; }
+:focus-visible { outline-color: #1970df; }
+
+@media (max-width: 1120px) {
+  .wrap { width: 92%; }
+  .site-header, .principles, .site-footer { width: 100%; padding-inline: 4%; }
+  .hero-actions { gap: 10px; }
+  .hero-actions > a { padding-inline: 12px; font-size: .9rem; gap: 7px; }
+}
+@media (max-width: 760px) {
+  .wrap { width: 90%; }
+  .site-header, .principles, .site-footer { width: 100%; padding-inline: 5%; }
+  .site-header { min-height: 73px; gap: 8px; }
+  .site-header .brand { font-size: 1.48rem; gap: 7px; }
+  .brand-caption { font-size: .58rem; }
+  .site-header nav { gap: 12px; font-size: .85rem; }
+  .nav-download { padding-inline: 12px; font-size: .86rem; gap: 7px; }
+  .hero, .download-section, .ppa-install { grid-template-columns: minmax(0,1fr); }
+  .hero { gap: 32px; padding-block: 42px 38px; }
+  h1 { font-size: clamp(2.05rem,9vw,3.35rem); }
+  .hero-details { gap: 7px 12px; font-size: .76rem; }
+  .hero-details li + li::before { content: none; }
+  .principles { align-items: flex-start; font-size: .84rem; }
+  .download-panel select { font-size: 1rem; }
+}
+@media (max-width: 500px) {
+  .site-header nav > a:nth-child(2) { display: none; }
+  .hero-actions > a { width: 100%; }
+  .preview-tab { padding-inline: 12px; }
+}
+
+/* Guides and the error page. */
+.doc-title { color: var(--ink); letter-spacing: -.043em; font-weight: 770; }
+.doc-nav-home, .doc-content .source, .doc-content thead th { color: var(--muted); }
+.doc-nav li a:hover, .doc-nav li a[aria-current="page"] { color: var(--blue); background: var(--ls-tint); }
+.doc-content pre { background: var(--ink); }
+.doc-content .doc-card:hover { background: var(--ls-soft); border-color: #83a8e8; }
+.doc-card h2 { font-size: 1.25rem; letter-spacing: -.025em; font-weight: 770; }
+.doc-card p { color: var(--muted); font-size: .94rem; }

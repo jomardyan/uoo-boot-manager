@@ -16,8 +16,9 @@ const downloads = {
   'snap-x64': {file:'uoo-boot-manager_2.2.1_amd64.snap',label:'Download Snap',detail:'Version 2.2.1 · x64 Snap · classic confinement',note:'Unsigned Snap for local installation; follow the packaging guide. System changes require the matching native host package and administrator helper.',guide:'docs/PACKAGING.md#flatpak-and-snap',checksums:'SHA256SUMS'},
   'snap-arm64': {file:'uoo-boot-manager_2.2.1_arm64.snap',label:'Download Snap ARM64',detail:'Version 2.2.1 · ARM64 Snap · classic confinement',note:'Unsigned Snap for local installation; follow the packaging guide. System changes require the matching native host package and administrator helper.',guide:'docs/PACKAGING.md#flatpak-and-snap',checksums:'SHA256SUMS'}
 };
-document.querySelector('#platform-select').addEventListener('change', event => {
-  const selected = downloads[event.target.value];
+const platformSelect = document.querySelector('#platform-select');
+function refreshDownload() {
+  const selected = downloads[platformSelect.value];
   if (!selected) return;
   document.querySelector('#download-button').href = releaseBase + selected.file;
   document.querySelector('#download-label').textContent = selected.label;
@@ -25,7 +26,11 @@ document.querySelector('#platform-select').addEventListener('change', event => {
   document.querySelector('#download-note').textContent = selected.note;
   document.querySelector('#install-guide').href = documentation + selected.guide;
   document.querySelector('#checksum-link').href = releaseBase + selected.checksums;
-});
+}
+platformSelect.addEventListener('change', refreshDownload);
+// Browsers can restore a package selection without firing a change event.
+window.addEventListener('pageshow', refreshDownload);
+refreshDownload();
 for (const tab of document.querySelectorAll('[data-platform]')) {
   tab.addEventListener('click', () => {
     const windows = tab.dataset.platform === 'windows';

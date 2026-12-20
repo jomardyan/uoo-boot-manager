@@ -57,16 +57,34 @@ const document = {
   querySelector(name) { if (!elements.has(name)) elements.set(name,make()); return elements.get(name); },
   querySelectorAll() { return tabs; }
 };
-vm.runInNewContext(fs.readFileSync('website/app.js','utf8'), { document });
-const change = elements.get('#platform-select').listeners.change;
+const window = make();
+const select = document.querySelector('#platform-select');
+select.value = 'ubuntu';
+vm.runInNewContext(fs.readFileSync('website/app.js','utf8'), { document, window });
+assert(elements.get('#download-button').href.endsWith('_all.deb'), 'preselected package');
+select.value = 'windows-arm64';
+window.listeners.pageshow();
+assert(elements.get('#download-button').href.endsWith('windows-arm64-setup.exe'), 'restored package');
+assert(elements.get('#checksum-link').href.endsWith('SHA256SUMS-Windows'));
+const change = select.listeners.change;
 for (const [value, suffix, manifest] of [
   ['windows-x64','windows-x64-setup.exe','SHA256SUMS-Windows'],
   ['windows-arm64','windows-arm64-setup.exe','SHA256SUMS-Windows'],
   ['ubuntu','_all.deb','SHA256SUMS'],
   ['appimage-x64','x86_64.AppImage','SHA256SUMS'],
-  ['appimage-arm64','aarch64.AppImage','SHA256SUMS']
+  ['appimage-arm64','aarch64.AppImage','SHA256SUMS'],
+  ['windows-portable-x64','windows-x64.zip','SHA256SUMS-Windows'],
+  ['windows-portable-arm64','windows-arm64.zip','SHA256SUMS-Windows'],
+  ['arch','-any.pkg.tar.zst','SHA256SUMS'],
+  ['fedora','-1.noarch.rpm','SHA256SUMS'],
+  ['opensuse','-1.opensuse.noarch.rpm','SHA256SUMS'],
+  ['flatpak-x64','x86_64.flatpak','SHA256SUMS'],
+  ['flatpak-arm64','aarch64.flatpak','SHA256SUMS'],
+  ['snap-x64','_amd64.snap','SHA256SUMS'],
+  ['snap-arm64','_arm64.snap','SHA256SUMS']
 ]) {
-  change({target:{value}});
+  select.value = value;
+  change({target:select});
   assert(elements.get('#download-button').href.endsWith(suffix));
   assert(elements.get('#checksum-link').href.endsWith(manifest));
   assert(elements.get('#download-button').href.includes('/v2.2.1/'));

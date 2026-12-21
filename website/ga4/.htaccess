@@ -1,0 +1,12 @@
+# This directory contains only the consent helper and its isolated tag page.
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache, must-revalidate"
+  <Files "frame.html">
+    Header unset X-Frame-Options
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header unset Content-Security-Policy
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </Files>
+</IfModule>

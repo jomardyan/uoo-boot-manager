@@ -98,9 +98,18 @@ def resolve(directory, page, path):
 def check_directory(directory):
     directory = directory.resolve()
     pages = {}
+    for asset in ("analytics.js", "frame.html", "frame.js", "consent.css", ".htaccess"):
+        if not (directory / "ga4" / asset).is_file():
+            raise ValueError(f"Missing consent asset ga4/{asset}")
     for file in sorted(directory.rglob("*.html")):
         parser = Page()
         parser.feed(file.read_text())
+        if file == directory / "ga4/frame.html":
+            if "/ga4/analytics.js" in parser.references:
+                raise ValueError("The internal measurement frame cannot embed itself")
+            continue
+        if parser.references.count("/ga4/analytics.js") != 1:
+            raise ValueError(f"{file.name} must include one analytics consent controller")
         pages[file] = parser
     if directory / "index.html" not in pages:
         raise ValueError("Missing index.html")

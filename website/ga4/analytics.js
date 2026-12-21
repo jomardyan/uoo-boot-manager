@@ -70,7 +70,12 @@
     if (choice === false) return;
     if (!frame) {
       frame = document.createElement('iframe');
-      frame.hidden = true;
+      // Keep a layout box so Enhanced Measurement does not interpret an empty
+      // display:none document as a completed scroll.
+      Object.assign(frame.style, {
+        position: 'fixed', visibility: 'hidden', pointerEvents: 'none',
+        width: '1px', height: '1px', border: '0', left: '0', top: '0'
+      });
       frame.tabIndex = -1;
       frame.setAttribute('aria-hidden', 'true');
       frame.title = 'Google Analytics';

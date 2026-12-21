@@ -8,5 +8,8 @@
   <title>Analytics</title>
   <script defer src="./frame.js"></script>
 </head>
-<body></body>
+<body>
+  <!-- A non-zero document height prevents automatic 90% scroll events on an empty frame. -->
+  <svg width="1" height="1024" aria-hidden="true"></svg>
+</body>
 </html>

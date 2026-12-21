@@ -34,6 +34,14 @@
   let granted = false;
   let last = null;
 
+  // A pagehide handler can otherwise flush a queued engagement hit after
+  // withdrawal. These listeners affect only the dedicated measurement frame.
+  const preventFlush = event => {
+    if (closed) event.stopImmediatePropagation();
+  };
+  window.addEventListener('pagehide', preventFlush, true);
+  window.addEventListener('visibilitychange', preventFlush, true);
+
   // Only an index into our constant list can reach gtag, even on a malformed call.
   window.LolisoftMeasure = (allowed, index) => {
     if (closed) return;
@@ -55,22 +63,27 @@
     };
     if (!started) {
       started = true;
-      gtag('set', 'ads_data_redaction', true);
-      gtag('set', 'url_passthrough', false);
-      gtag('js', new Date());
-      gtag('config', id, {
+      // Apply defaults before bootstrap as well as on config. A linked Google tag
+      // can otherwise auto-send the transport frame's URL and set unscoped cookies.
+      const options = {
         ...page, send_page_view: false, cookie_domain: 'none',
         cookie_prefix: 'lsga', cookie_expires: 15552000,
         cookie_update: false, cookie_flags: 'SameSite=Lax;Secure',
         allow_google_signals: false, allow_ad_personalization_signals: false,
         allow_enhanced_conversions: false, ignore_referrer: true
-      });
+      };
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', false);
+      gtag('set', options);
+      gtag('js', new Date());
+      gtag('config', id, options);
       const tag = document.createElement('script');
       tag.async = true;
       tag.referrerPolicy = 'no-referrer';
       tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
       document.head.append(tag);
     }
+    gtag('set', page);
     last = index;
     gtag('event', 'page_view', { ...page, send_to: id });
   };
